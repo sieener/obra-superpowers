@@ -115,6 +115,7 @@ Before proposing changes to skill design, workflow philosophy, or architecture, 
 
 ## General
 
+- Files one skill takes from another (see the list in `scripts/sync-shared-files.js`) are edited at the source and copied with `node scripts/sync-shared-files.js`; never edit a copy.
 - Read `.github/PULL_REQUEST_TEMPLATE.md` before submitting
 - One problem per PR
 - Test on at least one harness and report results in the environment table
