@@ -2,6 +2,34 @@
 
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
+## This fork (sieener/superpowers)
+
+Two ways to install it:
+
+```bash
+# Skills only, into any agent the skills CLI supports
+npx skills add sieener/superpowers
+npx skills add sieener/superpowers --list
+npx skills add sieener/superpowers --skill brainstorming
+npx skills add sieener/superpowers@vX.Y.Z      # pin a release tag
+```
+
+Pin only a tag cut from this fork: tags inherited from upstream lack the fork's changes.
+
+```bash
+# Claude Code plugin
+/plugin marketplace add sieener/superpowers
+/plugin install superpowers@sieener-superpowers
+```
+
+| Feature | `npx skills` | Plugin |
+| --- | --- | --- |
+| Skills | Yes, all of them or the ones you name | Yes |
+| Session-start hook that loads `using-superpowers` | No: an npx install loads no hooks, so nothing injects the skill at session start. You can invoke `using-superpowers` yourself. | Yes |
+| Brainstorming visual companion (needs Node.js) | Yes; it may report its version as `unknown` | Yes |
+
+The rest of this README is upstream's, and its install commands install upstream.
+
 ## Table of Contents
 
 - [How it works](#how-it-works)
