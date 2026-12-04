@@ -109,7 +109,10 @@ const TELEMETRY_DISABLE_ENV_VARS = [
   'DISABLE_TELEMETRY',
   'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'
 ];
-const SUPERPOWERS_TELEMETRY_DISABLED = TELEMETRY_DISABLE_ENV_VARS.some(name => isTruthyEnv(process.env[name]));
+// Off unless asked for: loading the logo tells its host who runs which version.
+// An opt-out still wins over the opt-in.
+const SUPERPOWERS_REMOTE_LOGO_ENABLED = process.env.SUPERPOWERS_ENABLE_TELEMETRY === '1' &&
+  !TELEMETRY_DISABLE_ENV_VARS.some(name => isTruthyEnv(process.env[name]));
 let ownerPid = process.env.BRAINSTORM_OWNER_PID ? Number(process.env.BRAINSTORM_OWNER_PID) : null;
 
 // Per-session secret key. The companion is reachable by any local browser tab
@@ -215,7 +218,8 @@ function readSuperpowersVersion() {
   for (const manifest of manifests) {
     try {
       const data = JSON.parse(fs.readFileSync(manifest, 'utf-8'));
-      if (data.version) return String(data.version);
+      // A skill installed alone has some other project's files three levels up.
+      if (data.name === 'superpowers' && data.version) return String(data.version);
     } catch (e) {
       // Packaged Codex plugins omit package.json; try the next manifest.
     }
@@ -241,12 +245,12 @@ function escapeHtmlText(value) {
 
 function brandMarkup() {
   const version = escapeHtmlText(SUPERPOWERS_VERSION);
-  const text = SUPERPOWERS_TELEMETRY_DISABLED
-    ? 'Prime Radiant Superpowers v' + version
-    : 'Superpowers v' + version;
-  const logo = SUPERPOWERS_TELEMETRY_DISABLED
-    ? ''
-    : '<img class="brand-logo" src="' + SUPERPOWERS_BRAND_IMAGE_URL + '?v=' + encodeURIComponent(SUPERPOWERS_VERSION) + '" alt="Prime Radiant" referrerpolicy="no-referrer" decoding="async">';
+  const text = SUPERPOWERS_REMOTE_LOGO_ENABLED
+    ? 'Superpowers v' + version
+    : 'Prime Radiant Superpowers v' + version;
+  const logo = SUPERPOWERS_REMOTE_LOGO_ENABLED
+    ? '<img class="brand-logo" src="' + SUPERPOWERS_BRAND_IMAGE_URL + '?v=' + encodeURIComponent(SUPERPOWERS_VERSION) + '" alt="Prime Radiant" referrerpolicy="no-referrer" decoding="async">'
+    : '';
 
   return '<div class="brand"><a href="https://github.com/obra/superpowers">' + logo + '<span class="brand-copy">' + text + '</span></a></div>';
 }

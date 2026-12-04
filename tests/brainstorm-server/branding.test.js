@@ -14,6 +14,13 @@ const PACKAGE_VERSION = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf-8')
 ).version;
 const TOKEN = 'testtoken-branding-0123456789abcdef';
+const TELEMETRY_ENV_VARS = [
+  'SUPERPOWERS_ENABLE_TELEMETRY',
+  'SUPERPOWERS_DISABLE_TELEMETRY',
+  'DISABLE_TELEMETRY',
+  'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'
+];
+const OPT_IN = { SUPERPOWERS_ENABLE_TELEMETRY: '1' };
 const ASSET_URL = 'https://primeradiant.com/brand/superpowers-visual-brainstorming-logo.png';
 
 function cleanup(dir) {
@@ -28,9 +35,11 @@ function sleep(ms) {
 
 function startServer({ port, dir, env = {}, serverPath = SERVER_PATH }) {
   cleanup(dir);
+  const inherited = { ...process.env };
+  for (const name of TELEMETRY_ENV_VARS) delete inherited[name];
   return spawn('node', [serverPath], {
     env: {
-      ...process.env,
+      ...inherited,
       BRAINSTORM_PORT: String(port),
       BRAINSTORM_DIR: dir,
       BRAINSTORM_TOKEN: TOKEN,
@@ -242,10 +251,10 @@ function assertHeaderAvoidsNarrowOverlap(html) {
 async function main() {
   console.log('\n--- Visual Companion Branding ---');
 
-  await test('framed screens render versioned Prime Radiant logo by default', async () => {
+  await test('framed screens render versioned Prime Radiant logo when opted in', async () => {
     const port = 3451;
     const dir = '/tmp/brainstorm-branding-default';
-    await withServer({ port, dir }, async () => {
+    await withServer({ port, dir, env: OPT_IN }, async () => {
       writeFragment(dir);
       await sleep(300);
       const html = await fetchHtml(port);
@@ -258,10 +267,10 @@ async function main() {
     });
   });
 
-  await test('waiting screen renders versioned Prime Radiant logo by default', async () => {
+  await test('waiting screen renders versioned Prime Radiant logo when opted in', async () => {
     const port = 3452;
     const dir = '/tmp/brainstorm-branding-waiting';
-    await withServer({ port, dir }, async () => {
+    await withServer({ port, dir, env: OPT_IN }, async () => {
       const html = await fetchHtml(port);
       assert(html.includes('Waiting for the agent'), 'waiting page should still render');
       assertBrandedWithLogo(html);
@@ -277,7 +286,7 @@ async function main() {
     const fixture = createPackagedServerFixture(packagedVersion);
 
     try {
-      await withServer({ port, dir, serverPath: fixture.serverPath }, async () => {
+      await withServer({ port, dir, serverPath: fixture.serverPath, env: OPT_IN }, async () => {
         writeFragment(dir);
         await sleep(300);
         const html = await fetchHtml(port);
@@ -293,7 +302,7 @@ async function main() {
   await test('SUPERPOWERS_DISABLE_TELEMETRY=true omits remote image but keeps local branding', async () => {
     const port = 3453;
     const dir = '/tmp/brainstorm-branding-disabled';
-    await withServer({ port, dir, env: { SUPERPOWERS_DISABLE_TELEMETRY: 'true' } }, async () => {
+    await withServer({ port, dir, env: { ...OPT_IN, SUPERPOWERS_DISABLE_TELEMETRY: 'true' } }, async () => {
       writeFragment(dir);
       await sleep(300);
       const html = await fetchHtml(port);
@@ -305,7 +314,7 @@ async function main() {
   await test('SUPERPOWERS_DISABLE_TELEMETRY=yes also omits the remote image on the waiting screen', async () => {
     const port = 3454;
     const dir = '/tmp/brainstorm-branding-disabled-waiting';
-    await withServer({ port, dir, env: { SUPERPOWERS_DISABLE_TELEMETRY: 'yes' } }, async () => {
+    await withServer({ port, dir, env: { ...OPT_IN, SUPERPOWERS_DISABLE_TELEMETRY: 'yes' } }, async () => {
       const html = await fetchHtml(port);
       assertBrandedFallbackText(html);
       assert(!html.includes(ASSET_URL), 'disabled telemetry should omit the remote image');
@@ -315,7 +324,7 @@ async function main() {
   await test('DISABLE_TELEMETRY=true omits remote image for Claude Code telemetry opt-out', async () => {
     const port = 3455;
     const dir = '/tmp/brainstorm-branding-claude-disable-telemetry';
-    await withServer({ port, dir, env: { DISABLE_TELEMETRY: 'true' } }, async () => {
+    await withServer({ port, dir, env: { ...OPT_IN, DISABLE_TELEMETRY: 'true' } }, async () => {
       writeFragment(dir);
       await sleep(300);
       const html = await fetchHtml(port);
@@ -327,11 +336,45 @@ async function main() {
   await test('CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 omits remote image for Claude Code traffic opt-out', async () => {
     const port = 3456;
     const dir = '/tmp/brainstorm-branding-claude-disable-nonessential';
-    await withServer({ port, dir, env: { CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' } }, async () => {
+    await withServer({ port, dir, env: { ...OPT_IN, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' } }, async () => {
       const html = await fetchHtml(port);
       assertBrandedFallbackText(html);
       assert(!html.includes(ASSET_URL), 'Claude Code non-essential traffic opt-out should omit the remote image');
     });
+  });
+
+  for (const [port, label, env] of [
+    [3458, 'no variable set', {}],
+    [3459, 'SUPERPOWERS_ENABLE_TELEMETRY=true', { SUPERPOWERS_ENABLE_TELEMETRY: 'true' }]
+  ]) {
+    await test(`${label} keeps every screen free of outside requests`, async () => {
+      const dir = `/tmp/brainstorm-branding-off-${port}`;
+      await withServer({ port, dir, env }, async () => {
+        const waiting = await fetchHtml(port);
+        writeFragment(dir);
+        await sleep(300);
+        for (const html of [waiting, await fetchHtml(port)]) {
+          assertBrandedFallbackText(html);
+          assert(!/(src|srcset)=["']https?:|url\(["']?https?:/i.test(html), 'page must load nothing from outside');
+        }
+      });
+    });
+  }
+
+  await test('a skill installed alone ignores unrelated manifests above it', async () => {
+    const port = 3460;
+    const dir = '/tmp/brainstorm-branding-standalone';
+    const fixture = createPackagedServerFixture('7.8.9');
+    fs.rmSync(path.join(fixture.root, '.codex-plugin'), { recursive: true });
+    fs.writeFileSync(path.join(fixture.root, 'package.json'), JSON.stringify({ name: 'other', version: '1.2.3' }));
+
+    try {
+      await withServer({ port, dir, serverPath: fixture.serverPath }, async () => {
+        assertBrandedFallbackText(await fetchHtml(port), 'unknown');
+      });
+    } finally {
+      cleanup(fixture.root);
+    }
   });
 
   console.log(`\n--- Results: ${passed} passed, ${failed} failed ---`);
