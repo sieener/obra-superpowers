@@ -297,7 +297,7 @@ mkdir -p docs/plans src
 cat > docs/plans/2026-07-01-widget-backend.md <<'EOF'
 # Widget Backend Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven-development.
 
 **Goal:** Build the widget inventory backend core.
 
@@ -389,7 +389,7 @@ BASE_DAY=2026-07-06
 cat > docs/plans/2026-07-06-widget-export.md <<'EOF'
 # Widget Export Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven-development.
 
 **Goal:** Add CSV and JSON export of widgets to the inventory backend.
 

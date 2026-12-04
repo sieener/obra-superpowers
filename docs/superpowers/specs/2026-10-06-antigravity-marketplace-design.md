@@ -43,7 +43,7 @@ Each probe installed a throwaway plugin, ran `agy -p`, and uninstalled it.
    `rules/AGENTS.md` (`@../skills/using-superpowers/SKILL.md`) passed the
    acceptance test: the model read `using-superpowers`, then
    `antigravity-tools.md`, then `brainstorming`, and replied
-   "Using superpowers:brainstorming…" with a clarifying question. No code.
+   "Using brainstorming…" with a clarifying question. No code.
 6. The repo-root `AGENTS.md` (contributor guidelines) is copied into the install
    but is not loaded as a rule. Only `rules/AGENTS.md` is.
 
