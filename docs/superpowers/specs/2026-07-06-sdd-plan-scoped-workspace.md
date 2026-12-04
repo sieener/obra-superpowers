@@ -95,7 +95,7 @@ counters are added only for failures actually observed in the RED baseline.
 
 When the final whole-branch review is clean and its fix wave (if any) is
 merged — immediately before handing off to
-`finishing-a-development-branch` — the controller deletes its
+`superpowers:finishing-a-development-branch` — the controller deletes its
 plan's workspace directory (`rm -rf "$WORKSPACE"`). The record of the work is
 the git history; the ledger's job (mid-plan compaction recovery) is over.
 Sibling directories are never touched: crashed or parallel plans own their own

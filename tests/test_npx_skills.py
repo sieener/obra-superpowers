@@ -24,6 +24,7 @@ MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 PARENT_PATH = re.compile(r"(?<![\w.])(\.\./[\w./-]*[\w-])")
 # The CLI drops these from an install; links into them are as broken as links outside.
 IGNORED_PARTS = {"node_modules", ".git", "__pycache__"}
+AGENT_LOADED_DIRS = ("skills", "agents", "commands", ".claude/commands", ".gemini/commands")
 # Paths inside fenced blocks are examples of the reader's project, not this skill's files.
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
 
@@ -99,10 +100,12 @@ class RepoSkills(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_bare_skill_names(self):
+        # Only what an agent loads; READMEs show `/plugin:command` syntax users type,
+        # and release notes are history.
         hits = []
-        for f in REPO.rglob("*"):
-            if f.is_file() and f.suffix in {".md", ".toml"} and not IGNORED_PARTS & set(f.parts) \
-                    and f.resolve() != Path(__file__).resolve():
+        roots = [REPO / d for d in AGENT_LOADED_DIRS if (REPO / d).is_dir()]
+        for f in (f for root in roots for f in root.rglob("*")):
+            if f.is_file() and f.suffix in {".md", ".toml"} and not IGNORED_PARTS & set(f.parts):
                 for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
                     if PLUGIN_PREFIX.search(line):
                         hits.append(f"{f.relative_to(REPO)}:{n}")
