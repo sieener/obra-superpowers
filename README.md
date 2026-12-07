@@ -28,7 +28,7 @@ Pin only a tag cut from this fork: tags inherited from upstream lack the fork's 
 | Session-start hook that loads `using-superpowers` | No: an npx install loads no hooks, so nothing injects the skill at session start. You can invoke `using-superpowers` yourself. | Yes |
 | Brainstorming visual companion (needs Node.js) | Yes; it may report its version as `unknown` | Yes |
 
-The rest of this README is upstream's, and its install commands install upstream.
+The rest of this README is upstream's. Installs from this repository (Antigravity, Devin CLI, Factory Droid, Gemini CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse) point at `sieener/superpowers`. Installs through a marketplace repository this fork has no copy of install upstream: the Claude Code official marketplace and Superpowers marketplace (`obra/superpowers-marketplace`), the Codex App and CLI, Cursor, GitHub Copilot CLI (`obra/superpowers-marketplace`) and the Grok Build CLI (`xai-official`).
 
 ## Table of Contents
 
@@ -114,7 +114,7 @@ The Superpowers marketplace provides Superpowers and some other related plugins 
 Install Superpowers as a plugin from this repository:
 
 ```bash
-agy plugin install https://github.com/obra/superpowers
+agy plugin install https://github.com/sieener/superpowers
 ```
 
 Antigravity lists each installed skill's description, and the description of
@@ -162,7 +162,7 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Install the plugin from this repository:
 
   ```bash
-  devin plugins install obra/superpowers
+  devin plugins install sieener/superpowers
   ```
 
 - Update to the latest version with:
@@ -176,13 +176,13 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Register the marketplace:
 
   ```bash
-  droid plugin marketplace add https://github.com/obra/superpowers
+  droid plugin marketplace add https://github.com/sieener/superpowers
   ```
 
 - Install the plugin:
 
   ```bash
-  droid plugin install superpowers@superpowers
+  droid plugin install superpowers@sieener-superpowers
   ```
 
 ### Gemini CLI
@@ -190,7 +190,7 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Install the extension:
 
   ```bash
-  gemini extensions install https://github.com/obra/superpowers
+  gemini extensions install https://github.com/sieener/superpowers
   ```
 
 - Update later:
@@ -244,7 +244,7 @@ Superpowers is available in Kimi Code's plugin marketplace.
 - Or install directly from this repository:
 
   ```text
-  /plugins install https://github.com/obra/superpowers
+  /plugins install https://github.com/sieener/superpowers
   ```
 
 - Detailed docs: [docs/README.kimi.md](docs/README.kimi.md)
@@ -257,7 +257,7 @@ already use it in another harness.
 - Tell OpenCode:
 
   ```
-  Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md
+  Fetch and follow instructions from https://raw.githubusercontent.com/sieener/superpowers/refs/heads/main/.opencode/INSTALL.md
   ```
 
 - Detailed docs: [docs/README.opencode.md](docs/README.opencode.md)
@@ -267,7 +267,7 @@ already use it in another harness.
 Install Superpowers as a Pi package from this repository:
 
 ```bash
-pi install git:github.com/obra/superpowers
+pi install git:github.com/sieener/superpowers
 ```
 
 For local development, run Pi with this checkout loaded as a temporary package:
@@ -285,7 +285,7 @@ Qwen Code installs plugins from Claude Code marketplaces directly.
 - Install the plugin from this repository, and pick `superpowers` when prompted:
 
   ```bash
-  qwen extensions install obra/superpowers
+  qwen extensions install sieener/superpowers
   ```
 
 - Update later:
@@ -299,7 +299,7 @@ Qwen Code installs plugins from Claude Code marketplaces directly.
 Install Superpowers as a Hermes plugin from this repository:
 
 ```bash
-hermes plugins install obra/superpowers --enable
+hermes plugins install sieener/superpowers --enable
 ```
 
 Restart any active Hermes sessions after installing. Note: Hermes has no
@@ -320,7 +320,7 @@ Superpowers is available as a native Muse plugin — same repo, same skills, all
   Or clone and install:
 
   ```bash
-  git clone https://github.com/obra/superpowers.git
+  git clone https://github.com/sieener/superpowers.git
   muse plugins install ./superpowers
   muse plugins approve superpowers
   ```
