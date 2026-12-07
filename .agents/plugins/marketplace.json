@@ -1,7 +1,7 @@
 {
   "name": "sieener-superpowers",
   "interface": {
-    "displayName": "Superpowers Dev"
+    "displayName": "Superpowers (sieener)"
   },
   "plugins": [
     {
