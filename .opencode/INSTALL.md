@@ -79,7 +79,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/sieener/superpowers.git#v7.0.2"]
+  "plugin": ["superpowers@git+https://github.com/sieener/superpowers.git#v7.0.2-sieener.1"]
 }
 ```
 
