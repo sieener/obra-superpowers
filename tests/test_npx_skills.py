@@ -7,8 +7,10 @@ installs under its frontmatter `name`. Run with no arguments to check this repo,
 """
 
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,6 +27,10 @@ PARENT_PATH = re.compile(r"(?<![\w.])(\.\./[\w./-]*[\w-])")
 # The CLI drops these from an install; links into them are as broken as links outside.
 IGNORED_PARTS = {"node_modules", ".git", "__pycache__"}
 AGENT_LOADED_DIRS = ("skills", "agents", "commands", ".claude/commands", ".gemini/commands")
+# A script calling a sibling by its own folder, e.g. "$here/sdd-repo".
+SIBLING_CALL = re.compile(r"\$\{?(?:here|sdd)\}?/([\w.-]+)")
+# `scripts/task-done` or `shared/tool-maps/` named in a skill's backticks.
+DOCUMENTED_PATH = re.compile(r"`((?:scripts|shared)/[\w./-]+)")
 # Paths inside fenced blocks are examples of the reader's project, not this skill's files.
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
 
@@ -99,6 +105,18 @@ class RepoSkills(unittest.TestCase):
                     for p in link_problems(d)]
         self.assertEqual(problems, [])
 
+    def test_executing_plans_installs_alone(self):
+        # `npx skills add --skill executing-plans` copies only that folder, so nothing
+        # it links, names or calls may live in a sibling skill or elsewhere in the repo.
+        source = SKILLS / "executing-plans"
+        with tempfile.TemporaryDirectory() as tmp:
+            installed = Path(tmp) / ".agents" / "skills" / "executing-plans"
+            shutil.copytree(source, installed,
+                            ignore=shutil.ignore_patterns(*IGNORED_PARTS))
+            self.assertEqual(
+                link_problems(installed) + documented_path_problems(installed)
+                + sibling_helper_problems(installed), [])
+
     def test_bare_skill_names(self):
         # Only what an agent loads; READMEs show `/plugin:command` syntax users type,
         # and release notes are history.
@@ -118,6 +136,25 @@ class RepoSkills(unittest.TestCase):
             self.skipTest("no shared files")
         result = subprocess.run(["node", str(sync), "--check"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+def sibling_helper_problems(skill_dir):
+    """Helpers a skill's scripts call through their own folder that are not in the skill."""
+    problems = []
+    for script in (skill_dir / "scripts").glob("*"):
+        text = script.read_text(encoding="utf-8", errors="replace")
+        for helper in SIBLING_CALL.findall(text):
+            if not (script.parent / helper).exists():
+                problems.append(f"scripts/{script.name}: calls '{helper}', which is not installed")
+    return problems
+
+
+def documented_path_problems(skill_dir):
+    """Files SKILL.md names under scripts/ or shared/ that the skill folder lacks."""
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    paths = {m.rstrip("/") for m in DOCUMENTED_PATH.findall(text)}
+    return [f"SKILL.md: '{p}' is not installed" for p in sorted(paths)
+            if not (skill_dir / p).exists()]
 
 
 def check_installed(root):
