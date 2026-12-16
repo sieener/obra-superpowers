@@ -282,7 +282,7 @@ The Pi package loads the Superpowers skills and a small extension that injects t
 
 Qwen Code installs plugins from Claude Code marketplaces directly.
 
-- Install the plugin from this repository, and pick `superpowers` when prompted:
+- Install the plugin from this repository, and pick `obra-superpowers` when prompted:
 
   ```bash
   qwen extensions install sieener/obra-superpowers
