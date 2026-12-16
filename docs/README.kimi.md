@@ -35,7 +35,7 @@ The Kimi plugin manifest lives at `.kimi-plugin/plugin.json`.
 The manifest does three things:
 
 1. Points Kimi Code at the existing `skills/` directory.
-2. Loads `using-superpowers` at session start through `sessionStart.skill`.
+2. Loads `obra-using-superpowers` at session start through `sessionStart.skill`.
 3. Provides Kimi-specific tool mapping through `skillInstructions`.
 
 Kimi Code reads Superpowers skills from this repository. There are no copied skills, symlinks, hooks, or extra runtime dependencies.
@@ -85,4 +85,4 @@ Kimi Code installs the latest GitHub release for a bare repository URL when one 
 
 1. Confirm `/plugins info superpowers` shows the plugin enabled.
 2. Start a fresh session with `/new`.
-3. Try the acceptance prompt: `Let's make a react todo list`. A working install should load `brainstorming` before writing code.
+3. Try the acceptance prompt: `Let's make a react todo list`. A working install should load `obra-brainstorming` before writing code.
