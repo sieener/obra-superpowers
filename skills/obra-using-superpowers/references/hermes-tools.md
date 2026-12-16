@@ -28,7 +28,7 @@ Hermes Agent has a `skills` toolset with `skill_view` and `skills_list` tools.
 To invoke a superpowers skill, use:
 
 ```
-skill_view("superpowers:brainstorming")
+skill_view("superpowers:obra-brainstorming")
 skill_view("superpowers:test-driven-development")
 ```
 

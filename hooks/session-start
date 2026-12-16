@@ -29,12 +29,12 @@ else
   cr=$(printf '\r' 2>/dev/null || true)
 fi
 
-# Read using-superpowers content with the read builtin (no cat, for the same
+# Read obra-using-superpowers content with the read builtin (no cat, for the same
 # PATH-independence reason, and no $(< file) subshell). read returns 1 at end
 # of file, hence || true (or || [ -n "$line" ] in the POSIX line loop); the
 # loop drops trailing newlines as $(< file) did.
-skill_md="${PLUGIN_ROOT}/skills/using-superpowers/SKILL.md"
-using_superpowers_content="Error reading using-superpowers skill"
+skill_md="${PLUGIN_ROOT}/skills/obra-using-superpowers/SKILL.md"
+using_superpowers_content="Error reading obra-using-superpowers skill"
 if [ -r "$skill_md" ]; then
   if [ -n "${BASH_VERSION:-}" ]; then
     # shellcheck disable=SC3045 # bash builtin reads the whole file in one call
@@ -107,7 +107,7 @@ case "${BASH_VERSION:-}" in
 esac
 
 escape_for_json "$using_superpowers_content"
-session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"
+session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'obra-using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"
 
 # Output context injection as JSON.
 # Cursor hooks expect additional_context (snake_case).

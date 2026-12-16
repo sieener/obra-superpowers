@@ -26,9 +26,9 @@ const SHARED_FILES = [
   // The scripts find each other as siblings, so they all land beside task-start and task-done.
   ...['review-package', 'sdd-repo', 'sdd-workspace', 'task-brief']
     .map((file) => copy(file, 'subagent-driven-development/scripts', 'executing-plans/scripts')),
-  ...toolMaps.map((file) => copy(file, 'using-superpowers/references', 'executing-plans/shared/tool-maps')),
+  ...toolMaps.map((file) => copy(file, 'obra-using-superpowers/references', 'executing-plans/shared/tool-maps')),
   ...['codex-tools.md', 'gemini-tools.md']
-    .map((file) => copy(file, 'using-superpowers/references', 'writing-skills/shared')),
+    .map((file) => copy(file, 'obra-using-superpowers/references', 'writing-skills/shared')),
 ];
 
 const args = process.argv.slice(2);

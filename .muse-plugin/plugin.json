@@ -11,8 +11,8 @@
   "capabilities": {
     "skills": [
       {
-        "id": "brainstorming",
-        "path": "skills/brainstorming/SKILL.md"
+        "id": "obra-brainstorming",
+        "path": "skills/obra-brainstorming/SKILL.md"
       },
       {
         "id": "diagnosing-superpowers",
@@ -55,8 +55,8 @@
         "path": "skills/using-git-worktrees/SKILL.md"
       },
       {
-        "id": "using-superpowers",
-        "path": "skills/using-superpowers/SKILL.md"
+        "id": "obra-using-superpowers",
+        "path": "skills/obra-using-superpowers/SKILL.md"
       },
       {
         "id": "verification-before-completion",

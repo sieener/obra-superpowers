@@ -375,9 +375,9 @@ fi
 # every shell the wrapper can pick. bash gets CR through printf -v, the
 # others through a command substitution.
 tricky_root="$TEST_ROOT/tricky-plugin"
-mkdir -p "$tricky_root/hooks" "$tricky_root/skills/using-superpowers"
+mkdir -p "$tricky_root/hooks" "$tricky_root/skills/obra-using-superpowers"
 cp "$HOOK_UNDER_TEST" "$tricky_root/hooks/session-start"
-printf 'Line1: C:\\Users\\new\\tab"quote\\*?[foo]\\bar\r\nLine2:\twith\ttabs and ""quotes""\n\n' > "$tricky_root/skills/using-superpowers/SKILL.md"
+printf 'Line1: C:\\Users\\new\\tab"quote\\*?[foo]\\bar\r\nLine2:\twith\ttabs and ""quotes""\n\n' > "$tricky_root/skills/obra-using-superpowers/SKILL.md"
 for tricky_sh in ${posix_sh:+"$posix_sh"} "$BASH" ${zsh_bin:+"$zsh_bin"}; do
     tricky_rc=0
     tricky_json="$(env -i PATH="" HOME="$(make_home "tricky-${tricky_sh##*/}")" CLAUDE_PLUGIN_ROOT="$tricky_root" \
@@ -391,7 +391,7 @@ for tricky_sh in ${posix_sh:+"$posix_sh"} "$BASH" ${zsh_bin:+"$zsh_bin"}; do
             console.error("tricky roundtrip mismatch");
             process.exit(1);
         }
-    ' "$tricky_root/skills/using-superpowers/SKILL.md" "$tricky_json"; then
+    ' "$tricky_root/skills/obra-using-superpowers/SKILL.md" "$tricky_json"; then
         pass "${tricky_sh##*/} round-trips backslashes, quotes, tabs, globs, and CRLF in JSON"
     else
         fail "${tricky_sh##*/} round-trips backslashes, quotes, tabs, globs, and CRLF in JSON (rc=$tricky_rc)"
@@ -417,7 +417,7 @@ if [[ "$tricky_bash3_rc" -eq 0 && "$tricky_bash5_rc" -eq 0 && "$tricky_bash5_jso
         console.error("tricky bash 4+ roundtrip mismatch");
         process.exit(1);
     }
-' "$tricky_root/skills/using-superpowers/SKILL.md" "$tricky_bash5_json"; then
+' "$tricky_root/skills/obra-using-superpowers/SKILL.md" "$tricky_bash5_json"; then
     pass "bash 4+ fast-path and bash 3.x replace_all emit byte-identical JSON"
 else
     fail "bash 4+ fast-path and bash 3.x replace_all emit byte-identical JSON (rc3=$tricky_bash3_rc, rc5=$tricky_bash5_rc)"
@@ -465,7 +465,7 @@ assert_command_output \
     "session-start reached through a backslash path still reads the skill" \
     "nested" \
     "" \
-    "Error reading using-superpowers skill" \
+    "Error reading obra-using-superpowers skill" \
     "$backslash_home" \
     CLAUDE_PLUGIN_ROOT="$REPO_ROOT" \
     "$bash_bin" -c 'cd "$1" && exec "$2" "$3"' _ "$backslash_cwd" "$bash_bin" "$backslash_hook"

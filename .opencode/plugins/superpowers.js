@@ -79,7 +79,7 @@ export const V1_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → \`todowrite\`
 - \`Subagent (general-purpose):\` → \`task\` with \`subagent_type: "general"\`
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`brainstorming\` → \`skill\` with \`name: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`obra-brainstorming\` → \`skill\` with \`name: "obra-brainstorming"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → use \`apply_patch\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`bash\` for deletion
 - Run shell commands → \`bash\`
@@ -98,7 +98,7 @@ export const V2_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → \`todowrite\` when available (\`experimental.todo\`); otherwise track the plan in a markdown file (or the harness's plan facility) instead
 - \`Subagent (general-purpose):\` → \`subagent\` with \`agent: "general"\` (give it \`description\` and \`prompt\`; pass \`sessionID\` to continue a previous subagent)
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`brainstorming\` → \`skill\` with \`id: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`obra-brainstorming\` → \`skill\` with \`id: "obra-brainstorming"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → use \`patch\` with \`patchText\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`shell\` for deletion
 - Run shell commands → \`shell\` (\`command\`, \`workdir\`, \`timeout\`, \`background\`)
@@ -124,8 +124,8 @@ const getBootstrapContent = (toolMapping) => {
   // Return cached result on subsequent calls
   if (_bootstrapCache.has(toolMapping)) return _bootstrapCache.get(toolMapping);
 
-  // Try to load using-superpowers skill
-  const skillPath = path.join(superpowersSkillsDir, 'using-superpowers', 'SKILL.md');
+  // Try to load obra-using-superpowers skill
+  const skillPath = path.join(superpowersSkillsDir, 'obra-using-superpowers', 'SKILL.md');
   if (!fs.existsSync(skillPath)) {
     _bootstrapCache.set(toolMapping, null);
     return null;
@@ -136,7 +136,7 @@ const getBootstrapContent = (toolMapping) => {
 
   _bootstrapCache.set(toolMapping, `${BOOTSTRAP_MARKER}
 
-**IMPORTANT: The using-superpowers skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-superpowers" again - that would be redundant.**
+**IMPORTANT: The obra-using-superpowers skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "obra-using-superpowers" again - that would be redundant.**
 
 ${content}
 

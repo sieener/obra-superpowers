@@ -10,7 +10,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-const HELPER = path.join(__dirname, '../../skills/brainstorming/scripts/helper.js');
+const HELPER = path.join(__dirname, '../../skills/obra-brainstorming/scripts/helper.js');
 
 const src = fs.readFileSync(HELPER, 'utf-8');
 
@@ -358,7 +358,7 @@ test('ignores keydown on native controls and editable descendants', () => {
 
 test('frame-template.html defines theme-aware :focus-visible outline for .option, .card, and [data-choice]', () => {
   const template = fs.readFileSync(
-    path.join(__dirname, '../../skills/brainstorming/scripts/frame-template.html'),
+    path.join(__dirname, '../../skills/obra-brainstorming/scripts/frame-template.html'),
     'utf-8'
   );
   assert(

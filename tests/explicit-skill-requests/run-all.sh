@@ -38,7 +38,7 @@ echo ""
 
 # Test: please use brainstorming
 echo ">>> Test 3: please-use-brainstorming"
-if "$SCRIPT_DIR/run-test.sh" "brainstorming" "$PROMPTS_DIR/please-use-brainstorming.txt"; then
+if "$SCRIPT_DIR/run-test.sh" "obra-brainstorming" "$PROMPTS_DIR/please-use-brainstorming.txt"; then
     PASSED=$((PASSED + 1))
     RESULTS="$RESULTS\nPASS: please-use-brainstorming"
 else

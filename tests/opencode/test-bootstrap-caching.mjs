@@ -96,7 +96,7 @@ if (failures.length > 0) {
 console.log(JSON.stringify(result, null, 2));
 
 function isBootstrapSkillPath(filePath) {
-  return String(filePath).replaceAll('\\', '/').includes('using-superpowers/SKILL.md');
+  return String(filePath).replaceAll('\\', '/').includes('obra-using-superpowers/SKILL.md');
 }
 
 function makeOutput(text) {
@@ -220,7 +220,7 @@ function assertMappingConstants(mod) {
 }
 
 // #2583: skills reference each other as `superpowers:<name>` (the Claude Code
-// plugin namespace), but OpenCode V1 and V2 register bare ids (`brainstorming`)
+// plugin namespace), but OpenCode V1 and V2 register bare ids (`obra-brainstorming`)
 // and their `skill` tools do an exact lookup, so a namespaced call fails with
 // "Unable to load skill". When the injected bootstrap contains namespaced
 // references, its tool mapping must tell the model to drop the prefix, using
@@ -232,8 +232,8 @@ function assertTeachesBareSkillIds(flavor, text, param) {
   if (!text.includes('drop the `superpowers:` prefix')) {
     failures.push(`expected ${flavor} bootstrap to tell the model to drop the superpowers: prefix (bootstrap references ${refs.join(', ')})`);
   }
-  if (!text.includes(`\`superpowers:brainstorming\` → \`skill\` with \`${param}: "brainstorming"\``)) {
-    failures.push(`expected ${flavor} bootstrap to show superpowers:brainstorming loading as \`skill\` with \`${param}: "brainstorming"\``);
+  if (!text.includes(`\`superpowers:obra-brainstorming\` → \`skill\` with \`${param}: "obra-brainstorming"\``)) {
+    failures.push(`expected ${flavor} bootstrap to show superpowers:obra-brainstorming loading as \`skill\` with \`${param}: "obra-brainstorming"\``);
   }
   return failures;
 }
