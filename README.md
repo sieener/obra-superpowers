@@ -2,24 +2,24 @@
 
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
-## This fork (sieener/superpowers)
+## This fork (sieener/obra-superpowers)
 
 Two ways to install it:
 
 ```bash
 # Skills only, into any agent the skills CLI supports
-npx skills add sieener/superpowers
-npx skills add sieener/superpowers --list
-npx skills add sieener/superpowers --skill obra-brainstorming
-npx skills add sieener/superpowers@vX.Y.Z      # pin a release tag
+npx skills add sieener/obra-superpowers
+npx skills add sieener/obra-superpowers --list
+npx skills add sieener/obra-superpowers --skill obra-brainstorming
+npx skills add sieener/obra-superpowers@vX.Y.Z      # pin a release tag
 ```
 
 Pin only a tag cut from this fork: tags inherited from upstream lack the fork's changes.
 
 ```bash
 # Claude Code plugin
-/plugin marketplace add sieener/superpowers
-/plugin install superpowers@sieener-superpowers
+/plugin marketplace add sieener/obra-superpowers
+/plugin install obra-superpowers@sieener-obra-superpowers
 ```
 
 | Feature | `npx skills` | Plugin |
@@ -28,7 +28,7 @@ Pin only a tag cut from this fork: tags inherited from upstream lack the fork's 
 | Session-start hook that loads `obra-using-superpowers` | No: an npx install loads no hooks, so nothing injects the skill at session start. You can invoke `obra-using-superpowers` yourself. | Yes |
 | Brainstorming visual companion (needs Node.js) | Yes; it may report its version as `unknown` | Yes |
 
-The rest of this README is upstream's. Installs from this repository (Antigravity, Devin CLI, Factory Droid, Gemini CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse) point at `sieener/superpowers`. Installs through a marketplace repository this fork has no copy of install upstream: the Claude Code official marketplace and Superpowers marketplace (`obra/superpowers-marketplace`), the Codex App and CLI, Cursor, GitHub Copilot CLI (`obra/superpowers-marketplace`) and the Grok Build CLI (`xai-official`).
+The rest of this README is upstream's. Installs from this repository (Antigravity, Devin CLI, Factory Droid, Gemini CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse) point at `sieener/obra-superpowers`. Installs through a marketplace repository this fork has no copy of install upstream: the Claude Code official marketplace and Superpowers marketplace (`obra/superpowers-marketplace`), the Codex App and CLI, Cursor, GitHub Copilot CLI (`obra/superpowers-marketplace`) and the Grok Build CLI (`xai-official`).
 
 ## Table of Contents
 
@@ -114,7 +114,7 @@ The Superpowers marketplace provides Superpowers and some other related plugins 
 Install Superpowers as a plugin from this repository:
 
 ```bash
-agy plugin install https://github.com/sieener/superpowers
+agy plugin install https://github.com/sieener/obra-superpowers
 ```
 
 Antigravity lists each installed skill's description, and the description of
@@ -162,13 +162,13 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Install the plugin from this repository:
 
   ```bash
-  devin plugins install sieener/superpowers
+  devin plugins install sieener/obra-superpowers
   ```
 
 - Update to the latest version with:
 
   ```bash
-  devin plugins update superpowers
+  devin plugins update obra-superpowers
   ```
 
 ### Factory Droid
@@ -176,13 +176,13 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Register the marketplace:
 
   ```bash
-  droid plugin marketplace add https://github.com/sieener/superpowers
+  droid plugin marketplace add https://github.com/sieener/obra-superpowers
   ```
 
 - Install the plugin:
 
   ```bash
-  droid plugin install superpowers@sieener-superpowers
+  droid plugin install obra-superpowers@sieener-obra-superpowers
   ```
 
 ### Gemini CLI
@@ -190,13 +190,13 @@ Superpowers is available via the [official Codex plugin marketplace](https://git
 - Install the extension:
 
   ```bash
-  gemini extensions install https://github.com/sieener/superpowers
+  gemini extensions install https://github.com/sieener/obra-superpowers
   ```
 
 - Update later:
 
   ```bash
-  gemini extensions update superpowers
+  gemini extensions update obra-superpowers
   ```
 
 ### GitHub Copilot CLI
@@ -244,7 +244,7 @@ Superpowers is available in Kimi Code's plugin marketplace.
 - Or install directly from this repository:
 
   ```text
-  /plugins install https://github.com/sieener/superpowers
+  /plugins install https://github.com/sieener/obra-superpowers
   ```
 
 - Detailed docs: [docs/README.kimi.md](docs/README.kimi.md)
@@ -257,7 +257,7 @@ already use it in another harness.
 - Tell OpenCode:
 
   ```
-  Fetch and follow instructions from https://raw.githubusercontent.com/sieener/superpowers/refs/heads/main/.opencode/INSTALL.md
+  Fetch and follow instructions from https://raw.githubusercontent.com/sieener/obra-superpowers/refs/heads/main/.opencode/INSTALL.md
   ```
 
 - Detailed docs: [docs/README.opencode.md](docs/README.opencode.md)
@@ -267,7 +267,7 @@ already use it in another harness.
 Install Superpowers as a Pi package from this repository:
 
 ```bash
-pi install git:github.com/sieener/superpowers
+pi install git:github.com/sieener/obra-superpowers
 ```
 
 For local development, run Pi with this checkout loaded as a temporary package:
@@ -282,16 +282,16 @@ The Pi package loads the Superpowers skills and a small extension that injects t
 
 Qwen Code installs plugins from Claude Code marketplaces directly.
 
-- Install the plugin from this repository, and pick `superpowers` when prompted:
+- Install the plugin from this repository, and pick `obra-superpowers` when prompted:
 
   ```bash
-  qwen extensions install sieener/superpowers
+  qwen extensions install sieener/obra-superpowers
   ```
 
 - Update later:
 
   ```bash
-  qwen extensions update superpowers
+  qwen extensions update obra-superpowers
   ```
 
 ### Hermes Agent
@@ -299,7 +299,7 @@ Qwen Code installs plugins from Claude Code marketplaces directly.
 Install Superpowers as a Hermes plugin from this repository:
 
 ```bash
-hermes plugins install sieener/superpowers --enable
+hermes plugins install sieener/obra-superpowers --enable
 ```
 
 Restart any active Hermes sessions after installing. Note: Hermes has no
@@ -314,21 +314,21 @@ Superpowers is available as a native Muse plugin — same repo, same skills, all
 
   ```bash
   muse plugins install ./
-  muse plugins approve superpowers
+  muse plugins approve obra-superpowers
   ```
 
   Or clone and install:
 
   ```bash
-  git clone https://github.com/sieener/superpowers.git
-  muse plugins install ./superpowers
-  muse plugins approve superpowers
+  git clone https://github.com/sieener/obra-superpowers.git
+  muse plugins install ./obra-superpowers
+  muse plugins approve obra-superpowers
   ```
 
 - Update later:
 
   ```bash
-  muse plugins update superpowers
+  muse plugins update obra-superpowers
   ```
 
 Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `obra-brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.

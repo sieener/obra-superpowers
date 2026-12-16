@@ -1,13 +1,13 @@
 {
-  "name": "superpowers",
+  "name": "obra-superpowers",
   "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
-  "version": "7.1.0-sieener.1",
+  "version": "7.1.0-sieener.2",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/sieener/superpowers",
-  "repository": "https://github.com/sieener/superpowers",
+  "homepage": "https://github.com/sieener/obra-superpowers",
+  "repository": "https://github.com/sieener/obra-superpowers",
   "license": "MIT",
   "keywords": [
     "skills",

@@ -17,7 +17,7 @@ Go to `Marketplace` > `Superpowers` and install it.
 You can also install from this repository:
 
 ```text
-/plugins install https://github.com/sieener/superpowers
+/plugins install https://github.com/sieener/obra-superpowers
 ```
 
 For unreleased validation against `dev`, pin the branch explicitly:
@@ -69,7 +69,7 @@ Select Superpowers and update it from there. Start a fresh session with `/new` a
 
 ### Plugin not loading
 
-1. Run `/plugins info superpowers` and check diagnostics.
+1. Run `/plugins info obra-superpowers` and check diagnostics.
 2. Make sure the plugin is enabled.
 3. Start a fresh session with `/new` after install or update.
 
@@ -83,6 +83,6 @@ Kimi Code installs the latest GitHub release for a bare repository URL when one 
 
 ### Skills not triggering
 
-1. Confirm `/plugins info superpowers` shows the plugin enabled.
+1. Confirm `/plugins info obra-superpowers` shows the plugin enabled.
 2. Start a fresh session with `/new`.
 3. Try the acceptance prompt: `Let's make a react todo list`. A working install should load `obra-brainstorming` before writing code.

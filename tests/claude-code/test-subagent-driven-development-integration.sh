@@ -205,7 +205,7 @@ echo ""
 
 # Test 1: Skill was invoked
 echo "Test 1: Skill tool invoked..."
-if grep -q '"name":"Skill".*"skill":"superpowers:obra-subagent-driven-development"' "$SESSION_FILE"; then
+if grep -q '"name":"Skill".*"skill":"obra-superpowers:obra-subagent-driven-development"' "$SESSION_FILE"; then
     echo "  [PASS] obra-subagent-driven-development skill was invoked"
 else
     echo "  [FAIL] Skill was not invoked"

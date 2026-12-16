@@ -12,7 +12,7 @@ Use the existing V1 plugin configuration:
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/sieener/superpowers.git"]
+  "plugin": ["obra-superpowers@git+https://github.com/sieener/obra-superpowers.git"]
 }
 ```
 
@@ -22,7 +22,7 @@ Use the V2 plugin configuration:
 
 ```json
 {
-  "plugins": ["superpowers@git+https://github.com/sieener/superpowers.git"]
+  "plugins": ["obra-superpowers@git+https://github.com/sieener/obra-superpowers.git"]
 }
 ```
 
@@ -111,7 +111,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/sieener/superpowers.git#superpowers--v7.1.0-sieener.1"]
+  "plugin": ["obra-superpowers@git+https://github.com/sieener/obra-superpowers.git#obra-superpowers--v7.1.0-sieener.2"]
 }
 ```
 
@@ -202,7 +202,7 @@ the plugin, try installing with system npm and pointing OpenCode at the local
 package:
 
 ```powershell
-npm install superpowers@git+https://github.com/sieener/superpowers.git --prefix "$HOME\.config\opencode"
+npm install obra-superpowers@git+https://github.com/sieener/obra-superpowers.git --prefix "$HOME\.config\opencode"
 ```
 
 Then use the absolute path of the installed package in `opencode.json` for your
@@ -213,7 +213,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugin": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\obra-superpowers"]
 }
 ```
 
@@ -221,7 +221,7 @@ package name, not a local directory.
 
 ```json
 {
-  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\superpowers"]
+  "plugins": ["C:\\Users\\<you>\\.config\\opencode\\node_modules\\obra-superpowers"]
 }
 ```
 
@@ -239,6 +239,6 @@ package name, not a local directory.
 ## Getting Help
 
 - Report issues: https://github.com/obra/superpowers/issues
-- Main documentation: https://github.com/sieener/superpowers
+- Main documentation: https://github.com/sieener/obra-superpowers
 - OpenCode V2 docs: https://opencode.ai/v2/docs/
 - OpenCode V1 docs: https://opencode.ai/docs/

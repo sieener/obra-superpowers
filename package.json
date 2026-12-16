@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0-sieener.1",
+  "name": "obra-superpowers",
+  "version": "7.1.0-sieener.2",
   "description": "Superpowers skills and runtime bootstrap for coding agents",
   "type": "module",
   "main": ".opencode/plugins/superpowers.js",

@@ -87,9 +87,9 @@ class TestBootstrapContent:
 
     def test_skill_view_guidance_present(self):
         content = _bootstrap()
-        assert 'skill_view("superpowers:obra-brainstorming")' in content
-        assert 'skill_view("superpowers:skill-name")' in content
-        assert 'skill_view("superpowers:obra-test-driven-development")' in content
+        assert 'skill_view("obra-superpowers:obra-brainstorming")' in content
+        assert 'skill_view("obra-superpowers:skill-name")' in content
+        assert 'skill_view("obra-superpowers:obra-test-driven-development")' in content
 
     def test_no_nonexistent_toolsets_or_unprefixed_skill_view(self):
         content = _bootstrap()

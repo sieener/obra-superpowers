@@ -1,12 +1,12 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0-sieener.1",
+  "name": "obra-superpowers",
+  "version": "7.1.0-sieener.2",
   "description": "An agentic skills framework and software development methodology.",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/sieener/superpowers",
+  "homepage": "https://github.com/sieener/obra-superpowers",
   "license": "MIT",
   "keywords": [
     "brainstorming",
@@ -33,6 +33,6 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/sieener/superpowers"
+    "websiteURL": "https://github.com/sieener/obra-superpowers"
   }
 }
