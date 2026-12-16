@@ -1,13 +1,13 @@
 {
-  "name": "superpowers",
+  "name": "obra-superpowers",
   "version": "7.1.0-sieener.1",
   "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/sieener/superpowers",
-  "repository": "https://github.com/sieener/superpowers",
+  "homepage": "https://github.com/sieener/obra-superpowers",
+  "repository": "https://github.com/sieener/obra-superpowers",
   "license": "MIT",
   "keywords": [
     "brainstorming",

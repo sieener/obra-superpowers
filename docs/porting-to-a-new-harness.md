@@ -689,11 +689,11 @@ it. Distribution differs per harness ecosystem — find yours:
 
 | Channel | Example | What you do |
 |---|---|---|
-| Native plugin marketplace | Claude Code | Register in `.claude-plugin/marketplace.json` (the `sieener-superpowers` development marketplace); users `/plugin install`. Users install from the external `obra/superpowers-marketplace` repo or Anthropic's official marketplace — see README's Claude Code section. |
+| Native plugin marketplace | Claude Code | Register in `.claude-plugin/marketplace.json` (the `sieener-obra-superpowers` development marketplace); users `/plugin install`. Users install from the external `obra/superpowers-marketplace` repo or Anthropic's official marketplace — see README's Claude Code section. |
 | External marketplace fork, synced by script | Codex | `scripts/sync-to-codex-plugin.sh` rsyncs the tracked plugin files into a separate fork repo and opens a PR. Read its include/exclude list so you ship the right tree (it deliberately drops repo-internal dirs and other harnesses' dotdirs). |
 | Git-URL extension install | Gemini, Kimi Code, OpenCode | Users install from a git URL (`gemini extensions install …`; Kimi Code `/plugins install …`; an `opencode.json` `plugin` array entry). Document the exact command. |
 | Package-manifest fields | pi | Declared through fields in the repo-root `package.json`; users install via the harness's package command. |
-| Git-URL plugin install + marketplace | Antigravity (`agy`) | Users run `agy plugin install https://github.com/sieener/superpowers`. agy reads `.antigravity-plugin/plugin.json`, whose Marketplace fields (`displayName`, `logo`, `suggestedPrompts`, `version`, `author`) also drive the Antigravity Marketplace listing. Without that manifest, agy falls back to importing `gemini-extension.json`. |
+| Git-URL plugin install + marketplace | Antigravity (`agy`) | Users run `agy plugin install https://github.com/sieener/obra-superpowers`. agy reads `.antigravity-plugin/plugin.json`, whose Marketplace fields (`displayName`, `logo`, `suggestedPrompts`, `version`, `author`) also drive the Antigravity Marketplace listing. Without that manifest, agy falls back to importing `gemini-extension.json`. |
 
 Then:
 

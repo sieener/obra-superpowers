@@ -1,11 +1,11 @@
 {
-  "name": "sieener-superpowers",
+  "name": "sieener-obra-superpowers",
   "interface": {
     "displayName": "Superpowers (sieener)"
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "obra-superpowers",
       "source": {
         "source": "url",
         "url": "./"

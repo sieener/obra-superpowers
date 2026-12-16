@@ -1,5 +1,5 @@
 {
-  "name": "superpowers",
+  "name": "obra-superpowers",
   "displayName": "Superpowers",
   "version": "7.1.0-sieener.1",
   "description": "Make your coding agent a better engineer",
@@ -21,7 +21,7 @@
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/sieener/superpowers",
-  "repository": "https://github.com/sieener/superpowers",
+  "homepage": "https://github.com/sieener/obra-superpowers",
+  "repository": "https://github.com/sieener/obra-superpowers",
   "license": "MIT"
 }
