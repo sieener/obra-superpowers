@@ -111,7 +111,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["obra-superpowers@git+https://github.com/sieener/obra-superpowers.git#obra-superpowers--v7.1.0-sieener.1"]
+  "plugin": ["obra-superpowers@git+https://github.com/sieener/obra-superpowers.git#obra-superpowers--v7.1.0-sieener.2"]
 }
 ```
 
