@@ -124,10 +124,10 @@ class RepoSkills(unittest.TestCase):
         roots = [REPO / d for d in AGENT_LOADED_DIRS if (REPO / d).is_dir()]
         for f in (f for root in roots for f in root.rglob("*")):
             if f.is_file() and f.suffix in {".md", ".toml"} and not IGNORED_PARTS & set(f.parts):
-                # Hermes registers the skills under the plugin's namespace: `skill_view` ids are code.
-                if f.name == "hermes-tools.md":
-                    continue
                 for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+                    # Hermes registers the skills under the plugin's namespace: `skill_view` ids are code.
+                    if "skill_view(" in line:
+                        continue
                     if PLUGIN_PREFIX.search(line):
                         hits.append(f"{f.relative_to(REPO)}:{n}")
         self.assertEqual(hits, [], "name other skills by bare name")
