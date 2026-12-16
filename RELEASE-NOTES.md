@@ -1,6 +1,6 @@
 # Superpowers Release Notes
 
-## v7.1.0-sieener.2
+## v7.1.0-sieener.2 (2026-12-17)
 
 The plugin is now `obra-superpowers`, author first, and its repo is `sieener/obra-superpowers`. No skill changed.
 
