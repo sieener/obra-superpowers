@@ -28,7 +28,7 @@ const SHARED_FILES = [
     .map((file) => copy(file, 'obra-subagent-driven-development/scripts', 'obra-executing-plans/scripts')),
   ...toolMaps.map((file) => copy(file, 'obra-using-superpowers/references', 'obra-executing-plans/shared/tool-maps')),
   ...['codex-tools.md', 'gemini-tools.md']
-    .map((file) => copy(file, 'obra-using-superpowers/references', 'writing-skills/shared')),
+    .map((file) => copy(file, 'obra-using-superpowers/references', 'obra-writing-skills/shared')),
 ];
 
 const args = process.argv.slice(2);

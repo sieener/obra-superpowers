@@ -25,9 +25,9 @@ else
 fi
 echo ""
 
-# Test: use systematic-debugging
+# Test: use obra-systematic-debugging
 echo ">>> Test 2: use-systematic-debugging"
-if "$SCRIPT_DIR/run-test.sh" "systematic-debugging" "$PROMPTS_DIR/use-systematic-debugging.txt"; then
+if "$SCRIPT_DIR/run-test.sh" "obra-systematic-debugging" "$PROMPTS_DIR/use-systematic-debugging.txt"; then
     PASSED=$((PASSED + 1))
     RESULTS="$RESULTS\nPASS: use-systematic-debugging"
 else

@@ -65,6 +65,6 @@ Superpowers involvement per the diagnosis report: <possible | likely>, with
 evidence at <transcript lines>. This report does not propose a fix.
 
 ---
-Filed with the `diagnosing-superpowers` skill. The filing model and
+Filed with the `obra-diagnosing-superpowers` skill. The filing model and
 harness are under "Who's filing"; the diagnosed session's model, harness,
 versions, and plugins are in the Environment table.

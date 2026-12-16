@@ -1,5 +1,5 @@
 ---
-name: finishing-a-development-branch
+name: obra-finishing-a-development-branch
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
 ---
 
@@ -9,7 +9,7 @@ description: Use when implementation is complete, all tests pass, and you need t
 
 **Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.
 
-**Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
+**Announce at start:** "I'm using the obra-finishing-a-development-branch skill to complete this work."
 
 ## Never-committed files are not yours to delete
 

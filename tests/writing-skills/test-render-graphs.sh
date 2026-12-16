@@ -3,7 +3,7 @@ set -u
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-SCRIPT_UNDER_TEST="$REPO_ROOT/skills/writing-skills/render-graphs.js"
+SCRIPT_UNDER_TEST="$REPO_ROOT/skills/obra-writing-skills/render-graphs.js"
 # Resolve the real binary: version-manager shims (mise, asdf) can't find node
 # under the empty PATH used for the missing-Graphviz case.
 NODE_BIN="$(node -p 'process.execPath')"
