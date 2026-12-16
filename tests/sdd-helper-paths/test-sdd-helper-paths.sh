@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fails when any file under skills/ tells the agent to run an SDD or
-# executing-plans helper (sdd-workspace, task-brief, review-package,
+# obra-executing-plans helper (sdd-workspace, task-brief, review-package,
 # task-start, task-done) by a skill-relative `scripts/...` path without
 # saying to run it by its absolute path from the working tree.
 #
@@ -10,6 +10,9 @@
 # helpers outside the working tree it is executing in (#2429). Every such
 # reference must carry the phrase "by its absolute path" within a few
 # lines after it.
+#
+# Each such invocation must also start with "bash ": installers strip run bits
+# and PowerShell opens an app picker for a bare script path (#2744).
 #
 # Usage: tests/sdd-helper-paths/test-sdd-helper-paths.sh
 set -euo pipefail
@@ -32,6 +35,10 @@ while IFS=: read -r file line _; do
   # split the phrase), starting from the invocation itself.
   window=$(sed -n "${line},$((line + 2))p" "$file" | tr -s '[:space:]' ' ')
   after=$(printf '%s\n' "$window" | grep -oE "$invocation.*" | head -n 1)
+  if [[ "${after:0:5}" != '`bash' ]]; then
+    echo "FAIL: ${file#"$REPO_ROOT"/}:$line runs a helper without \"bash \" in front of its path" >&2
+    failed=1
+  fi
   if [[ "${after:0:240}" != *"$phrase"* ]]; then
     echo "FAIL: ${file#"$REPO_ROOT"/}:$line runs a helper by a relative scripts/ path without \"$phrase\"" >&2
     failed=1

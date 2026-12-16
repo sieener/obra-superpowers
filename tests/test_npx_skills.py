@@ -106,11 +106,11 @@ class RepoSkills(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_executing_plans_installs_alone(self):
-        # `npx skills add --skill executing-plans` copies only that folder, so nothing
+        # `npx skills add --skill obra-executing-plans` copies only that folder, so nothing
         # it links, names or calls may live in a sibling skill or elsewhere in the repo.
-        source = SKILLS / "executing-plans"
+        source = SKILLS / "obra-executing-plans"
         with tempfile.TemporaryDirectory() as tmp:
-            installed = Path(tmp) / ".agents" / "skills" / "executing-plans"
+            installed = Path(tmp) / ".agents" / "skills" / "obra-executing-plans"
             shutil.copytree(source, installed,
                             ignore=shutil.ignore_patterns(*IGNORED_PARTS))
             self.assertEqual(
@@ -125,6 +125,9 @@ class RepoSkills(unittest.TestCase):
         for f in (f for root in roots for f in root.rglob("*")):
             if f.is_file() and f.suffix in {".md", ".toml"} and not IGNORED_PARTS & set(f.parts):
                 for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+                    # Hermes registers the skills under the plugin's namespace: `skill_view` ids are code.
+                    if "skill_view(" in line:
+                        continue
                     if PLUGIN_PREFIX.search(line):
                         hits.append(f"{f.relative_to(REPO)}:{n}")
         self.assertEqual(hits, [], "name other skills by bare name")

@@ -1,3 +1,6 @@
+# Default for everything not listed below, including extensionless scripts
+* text=auto eol=lf
+
 # Ensure shell scripts always have LF line endings
 *.sh text eol=lf
 hooks/session-start text eol=lf
@@ -14,10 +17,10 @@ hooks/session-start text eol=lf
 
 # Copies written by scripts/sync-shared-files.js; edit their sources
 skills/*/shared/** linguist-generated
-skills/executing-plans/scripts/review-package linguist-generated
-skills/executing-plans/scripts/sdd-repo linguist-generated
-skills/executing-plans/scripts/sdd-workspace linguist-generated
-skills/executing-plans/scripts/task-brief linguist-generated
+skills/obra-executing-plans/scripts/review-package linguist-generated
+skills/obra-executing-plans/scripts/sdd-repo linguist-generated
+skills/obra-executing-plans/scripts/sdd-workspace linguist-generated
+skills/obra-executing-plans/scripts/task-brief linguist-generated
 
 # Explicitly mark binary files
 *.png binary

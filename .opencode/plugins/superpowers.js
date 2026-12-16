@@ -69,35 +69,36 @@ const extractAndStripFrontmatter = (content) => {
 };
 
 // Tool mapping injected into the bootstrap, differentiated by host flavor.
-// V1 (OpenCode 1.18.x) and V2 (OpenCode 2.0.4/2.0.7) expose different built-in
+// V1 (OpenCode 1.18.x/1.19.x) and V2 (OpenCode 2.0.4 and later) expose different built-in
 // tools, so each flavor's injection path picks its own constant below.
 // Exported for tests (tests/opencode/test-bootstrap-caching.mjs).
 
-// V1 built-ins: todowrite, task (subagent_type), skill, read, apply_patch,
-// bash, grep, glob, webfetch.
+// V1 built-ins: todowrite, task (subagent_type), skill, read, write, edit
+// (or apply_patch when available), bash, grep, glob, webfetch.
 export const V1_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → \`todowrite\`
 - \`Subagent (general-purpose):\` → \`task\` with \`subagent_type: "general"\`
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`brainstorming\` → \`skill\` with \`name: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`obra-brainstorming\` → \`skill\` with \`name: "obra-brainstorming"\`)
 - Read files → \`read\`
-- Create, edit, or delete files → \`apply_patch\`
+- Create, edit, or delete files → use \`apply_patch\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`bash\` for deletion
 - Run shell commands → \`bash\`
 - Search files → \`grep\`, \`glob\`
 - Fetch a URL → \`webfetch\`
 
 Use OpenCode's native \`skill\` tool to list and load skills.`;
 
-// V2 built-ins: no todo tool at all; task → subagent (agent name in 'agent',
-// continuation via sessionID); apply_patch → patch (patchText, same patch
-// format); bash → shell. read, write, edit, grep, glob, webfetch, websearch,
-// and skill all exist under those names (verified against the 2.0.4 and 2.0.7
-// host contracts).
+// V2 built-ins: 2.0.7 has no todo tool, and 2.3.2 has todowrite behind
+// experimental.todo; task → subagent (agent name in 'agent', continuation via
+// sessionID, background parameter present in 2.0.7 and absent in 2.3.2);
+// apply_patch → patch (patchText, same patch format);
+// bash → shell. read, write, edit, grep, glob, webfetch, websearch, and skill
+// all exist under those names (checked against the 2.0.7 and 2.3.2 host contracts).
 export const V2_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
-- Create or update todos → OpenCode v2 has no todo tool; track the plan in a markdown file (or the harness's plan facility) instead
-- \`Subagent (general-purpose):\` → \`subagent\` with \`agent: "general"\` (give it \`description\` and \`prompt\`, optionally \`background\`; pass \`sessionID\` to continue a previous subagent)
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`brainstorming\` → \`skill\` with \`id: "brainstorming"\`)
+- Create or update todos → \`todowrite\` when available (\`experimental.todo\`); otherwise track the plan in a markdown file (or the harness's plan facility) instead
+- \`Subagent (general-purpose):\` → \`subagent\` with \`agent: "general"\` (give it \`description\` and \`prompt\`; pass \`sessionID\` to continue a previous subagent)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, as skills use when they name each other (\`obra-brainstorming\` → \`skill\` with \`id: "obra-brainstorming"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → use \`patch\` with \`patchText\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`shell\` for deletion
 - Run shell commands → \`shell\` (\`command\`, \`workdir\`, \`timeout\`, \`background\`)
@@ -123,8 +124,8 @@ const getBootstrapContent = (toolMapping) => {
   // Return cached result on subsequent calls
   if (_bootstrapCache.has(toolMapping)) return _bootstrapCache.get(toolMapping);
 
-  // Try to load using-superpowers skill
-  const skillPath = path.join(superpowersSkillsDir, 'using-superpowers', 'SKILL.md');
+  // Try to load obra-using-superpowers skill
+  const skillPath = path.join(superpowersSkillsDir, 'obra-using-superpowers', 'SKILL.md');
   if (!fs.existsSync(skillPath)) {
     _bootstrapCache.set(toolMapping, null);
     return null;
@@ -135,7 +136,7 @@ const getBootstrapContent = (toolMapping) => {
 
   _bootstrapCache.set(toolMapping, `${BOOTSTRAP_MARKER}
 
-**IMPORTANT: The using-superpowers skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-superpowers" again - that would be redundant.**
+**IMPORTANT: The obra-using-superpowers skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "obra-using-superpowers" again - that would be redundant.**
 
 ${content}
 

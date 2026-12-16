@@ -10,7 +10,7 @@ Two ways to install it:
 # Skills only, into any agent the skills CLI supports
 npx skills add sieener/superpowers
 npx skills add sieener/superpowers --list
-npx skills add sieener/superpowers --skill brainstorming
+npx skills add sieener/superpowers --skill obra-brainstorming
 npx skills add sieener/superpowers@vX.Y.Z      # pin a release tag
 ```
 
@@ -25,7 +25,7 @@ Pin only a tag cut from this fork: tags inherited from upstream lack the fork's 
 | Feature | `npx skills` | Plugin |
 | --- | --- | --- |
 | Skills | Yes, all of them or the ones you name | Yes |
-| Session-start hook that loads `using-superpowers` | No: an npx install loads no hooks, so nothing injects the skill at session start. You can invoke `using-superpowers` yourself. | Yes |
+| Session-start hook that loads `obra-using-superpowers` | No: an npx install loads no hooks, so nothing injects the skill at session start. You can invoke `obra-using-superpowers` yourself. | Yes |
 | Brainstorming visual companion (needs Node.js) | Yes; it may report its version as `unknown` | Yes |
 
 The rest of this README is upstream's. Installs from this repository (Antigravity, Devin CLI, Factory Droid, Gemini CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse) point at `sieener/superpowers`. Installs through a marketplace repository this fork has no copy of install upstream: the Claude Code official marketplace and Superpowers marketplace (`obra/superpowers-marketplace`), the Codex App and CLI, Cursor, GitHub Copilot CLI (`obra/superpowers-marketplace`) and the Grok Build CLI (`xai-official`).
@@ -69,7 +69,7 @@ Once it's teased a spec out of the conversation, it shows it to you in chunks sh
 
 After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
 
-Next up, once you say "go", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
+Next up, once you say "go", it launches a *obra-subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
 
 There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.
 
@@ -118,7 +118,7 @@ agy plugin install https://github.com/sieener/superpowers
 ```
 
 Antigravity lists each installed skill's description, and the description of
-the `using-superpowers` skill prompts the model to load that skill at the start
+the `obra-using-superpowers` skill prompts the model to load that skill at the start
 of a conversation. Reinstall with the same command to update.
 
 ### Codex App
@@ -276,7 +276,7 @@ For local development, run Pi with this checkout loaded as a temporary package:
 pi -e /path/to/superpowers
 ```
 
-The Pi package loads the Superpowers skills and a small extension that injects the `using-superpowers` bootstrap at session startup and again after compaction. Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
+The Pi package loads the Superpowers skills and a small extension that injects the `obra-using-superpowers` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
 
 ### Qwen Code
 
@@ -308,7 +308,7 @@ turn loses the bootstrap — start a fresh session if skills stop triggering.
 
 ### Muse
 
-Superpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Codex, Cursor, Gemini, Pi, and the rest — no per-session opt-in.
+Superpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `obra-using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
 
 - Install from a local checkout:
 
@@ -331,29 +331,29 @@ Superpowers is available as a native Muse plugin — same repo, same skills, all
   muse plugins update superpowers
   ```
 
-Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.
+Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `obra-brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.
 
 ## The Basic Workflow
 
-1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get agreed in chat; projects get a written design document a builder could plan from.
+1. **obra-brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get a short design doc; projects get a written design document a builder could plan from.
 
-2. **using-git-worktrees** - Activates after design approval. Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
+2. **obra-writing-plans** - Activates with approved design. Breaks work into bite-sized tasks. Every task has exact file paths and verification steps.
 
-3. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
+3. **obra-using-git-worktrees** - Activates at execution start (after plan approval). Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
 
-4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
+4. **obra-subagent-driven-development** or **obra-executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
 
-5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
+5. **obra-test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
 
-6. **requesting-code-review** - Activates between tasks. Reviews against plan, reports issues by severity. Critical issues block progress.
+6. **obra-requesting-code-review** - Activates on whole branches, milestones, or before merging. Reviews against plan, reports issues by severity. Critical issues block progress.
 
-7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep/discard), cleans up worktree.
+7. **obra-finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep), cleans up worktree.
 
 **The agent checks for relevant skills before any task.** Mandatory workflows, not suggestions.
 
 ## When Something Goes Wrong
 
-Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with superpowers in this session" and it will invoke the **diagnosing-superpowers** skill. To examine an earlier session, name it: "figure out what went wrong with superpowers in session `<id>`".
+Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with superpowers in this session" and it will invoke the **obra-diagnosing-superpowers** skill. To examine an earlier session, name it: "figure out what went wrong with superpowers in session `<id>`".
 
 The skill reads the session transcript, reports what happened with line-level evidence, and, if you want, packages a scrubbed bundle for a bug report.
 
@@ -370,27 +370,27 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 ### Skills Library
 
 **Testing**
-- **test-driven-development** - RED-GREEN-REFACTOR cycle (includes testing anti-patterns reference)
+- **obra-test-driven-development** - RED-GREEN-REFACTOR cycle (includes `writing-good-tests.md` reference)
 
 **Debugging**
-- **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
-- **verification-before-completion** - Ensure it's actually fixed
-- **diagnosing-superpowers** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
+- **obra-systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
+- **obra-verification-before-completion** - Ensure it's actually fixed
+- **obra-diagnosing-superpowers** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
 
 **Collaboration** 
-- **brainstorming** - Drawing out intent before building
-- **writing-plans** - Detailed implementation plans
-- **executing-plans** - Inline plan execution: one context, one final review
-- **dispatching-parallel-agents** - Concurrent subagent workflows
-- **requesting-code-review** - Pre-review checklist
-- **receiving-code-review** - Responding to feedback
-- **using-git-worktrees** - Parallel development branches
-- **finishing-a-development-branch** - Merge/PR decision workflow
-- **subagent-driven-development** - Fast iteration with two-stage review (spec compliance, then code quality)
+- **obra-brainstorming** - Drawing out intent before building
+- **obra-writing-plans** - Detailed implementation plans
+- **obra-executing-plans** - Inline plan execution: one context, one final review
+- **obra-dispatching-parallel-agents** - Concurrent subagent workflows
+- **obra-requesting-code-review** - Pre-review checklist
+- **obra-receiving-code-review** - Responding to feedback
+- **obra-using-git-worktrees** - Parallel development branches
+- **obra-finishing-a-development-branch** - Merge/PR decision workflow
+- **obra-subagent-driven-development** - Fast iteration with single-pass task review (spec compliance + code quality)
 
 **Meta**
-- **writing-skills** - Create new skills following best practices (includes testing methodology)
-- **using-superpowers** - Introduction to the skills system
+- **obra-writing-skills** - Create new skills following best practices (includes testing methodology)
+- **obra-using-superpowers** - Introduction to the skills system
 
 ## Philosophy
 
@@ -408,12 +408,12 @@ The general contribution process for Superpowers is below. Keep in mind that we 
 1. Fork the repository
 2. Switch to the 'dev' branch
 3. Create a branch for your work
-4. Follow the `writing-skills` skill for creating and testing new and modified skills
+4. Follow the `obra-writing-skills` skill for creating and testing new and modified skills
 5. Submit a PR, filling in every section of the pull request template, including the summary a human writes in their own words.
 
-Skill-behavior tests use the drill eval harness from [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
+Skill-behavior tests use the Quorum eval harness from [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
 
-See `skills/writing-skills/SKILL.md` for the complete guide.
+See `skills/obra-writing-skills/SKILL.md` for the complete guide.
 
 ## Updating
 

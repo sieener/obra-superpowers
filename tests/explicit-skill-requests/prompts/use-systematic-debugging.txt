@@ -1,1 +1,1 @@
-use systematic-debugging to figure out what's wrong
+use obra-systematic-debugging to figure out what's wrong

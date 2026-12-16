@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Validate the native Antigravity plugin: the Marketplace manifest, the skill
-# description agy relies on to bootstrap using-superpowers, and the repo layout
+# description agy relies on to bootstrap obra-using-superpowers, and the repo layout
 # agy depends on. CI-safe; when `agy` is on PATH, also runs `agy plugin validate`.
 set -euo pipefail
 
@@ -12,7 +12,9 @@ echo "test-plugin-manifest: checking Antigravity plugin"
 python3 - "$REPO_ROOT" <<'PY'
 import json
 import re
+import shutil
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -75,13 +77,13 @@ if not any(entry.get("path") == ".antigravity-plugin/plugin.json"
            for entry in version_config.get("files", [])):
     fail(".version-bump.json does not register .antigravity-plugin/plugin.json")
 
-# --- Bootstrap: agy lists each skill's description, and using-superpowers'
+# --- Bootstrap: agy lists each skill's description, and obra-using-superpowers'
 # description is what gets the model to load it at the start of a session.
-skill_md = (root / "skills" / "using-superpowers" / "SKILL.md").read_text(encoding="utf-8")
+skill_md = (root / "skills" / "obra-using-superpowers" / "SKILL.md").read_text(encoding="utf-8")
 frontmatter = re.match(r"---\n(.*?)\n---\n", skill_md, re.DOTALL)
 description = frontmatter and re.search(r"^description:(.*)$", frontmatter.group(1), re.MULTILINE)
 if not description or "Use when starting any conversation" not in description.group(1):
-    fail("using-superpowers description no longer says 'Use when starting any "
+    fail("obra-using-superpowers description no longer says 'Use when starting any "
          "conversation'; Antigravity relies on it to bootstrap")
 
 # --- Layout agy depends on -------------------------------------------------
@@ -91,17 +93,18 @@ if not description or "Use when starting any conversation" not in description.gr
 for stray in ["plugin.json", "hooks.json", "rules"]:
     if (root / stray).exists():
         fail(f"root {stray} must not exist")
-PY
 
-if command -v agy >/dev/null 2>&1; then
-  output="$(agy plugin validate "$REPO_ROOT" 2>&1)" \
-    || { echo "$output" >&2; echo "FAIL: agy plugin validate failed" >&2; exit 1; }
-  grep -q '\[ok\]' <<<"$output" \
-    || { echo "$output" >&2; echo "FAIL: agy plugin validate did not report [ok]" >&2; exit 1; }
-  grep -qE 'skills +: [0-9]+ processed' <<<"$output" \
-    || { echo "$output" >&2; echo "FAIL: agy found no skills" >&2; exit 1; }
-else
-  echo "SKIP: agy not on PATH; not running agy plugin validate"
-fi
+if shutil.which("agy"):
+    result = subprocess.run(["agy", "plugin", "validate", str(root), "--json"],
+                            stdout=subprocess.PIPE, text=True)
+    if result.returncode:
+        fail(f"agy plugin validate failed: {result.stdout}")
+    found = json.loads(result.stdout)["components"]["skills"]
+    expected = len(list((root / "skills").glob("*/SKILL.md")))
+    if found != expected:
+        fail(f"agy found {found} of {expected} skills")
+else:
+    print("SKIP: agy not on PATH; not running agy plugin validate")
+PY
 
 echo "PASS: Antigravity plugin manifest and layout valid"

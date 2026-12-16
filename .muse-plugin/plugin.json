@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "superpowers",
   "displayName": "Superpowers",
-  "version": "7.0.2-sieener.2",
+  "version": "7.1.0-sieener.1",
   "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
   "compat": {
     "source": "native",
@@ -11,64 +11,64 @@
   "capabilities": {
     "skills": [
       {
-        "id": "brainstorming",
-        "path": "skills/brainstorming/SKILL.md"
+        "id": "obra-brainstorming",
+        "path": "skills/obra-brainstorming/SKILL.md"
       },
       {
-        "id": "diagnosing-superpowers",
-        "path": "skills/diagnosing-superpowers/SKILL.md"
+        "id": "obra-diagnosing-superpowers",
+        "path": "skills/obra-diagnosing-superpowers/SKILL.md"
       },
       {
-        "id": "dispatching-parallel-agents",
-        "path": "skills/dispatching-parallel-agents/SKILL.md"
+        "id": "obra-dispatching-parallel-agents",
+        "path": "skills/obra-dispatching-parallel-agents/SKILL.md"
       },
       {
-        "id": "executing-plans",
-        "path": "skills/executing-plans/SKILL.md"
+        "id": "obra-executing-plans",
+        "path": "skills/obra-executing-plans/SKILL.md"
       },
       {
-        "id": "finishing-a-development-branch",
-        "path": "skills/finishing-a-development-branch/SKILL.md"
+        "id": "obra-finishing-a-development-branch",
+        "path": "skills/obra-finishing-a-development-branch/SKILL.md"
       },
       {
-        "id": "receiving-code-review",
-        "path": "skills/receiving-code-review/SKILL.md"
+        "id": "obra-receiving-code-review",
+        "path": "skills/obra-receiving-code-review/SKILL.md"
       },
       {
-        "id": "requesting-code-review",
-        "path": "skills/requesting-code-review/SKILL.md"
+        "id": "obra-requesting-code-review",
+        "path": "skills/obra-requesting-code-review/SKILL.md"
       },
       {
-        "id": "subagent-driven-development",
-        "path": "skills/subagent-driven-development/SKILL.md"
+        "id": "obra-subagent-driven-development",
+        "path": "skills/obra-subagent-driven-development/SKILL.md"
       },
       {
-        "id": "systematic-debugging",
-        "path": "skills/systematic-debugging/SKILL.md"
+        "id": "obra-systematic-debugging",
+        "path": "skills/obra-systematic-debugging/SKILL.md"
       },
       {
-        "id": "test-driven-development",
-        "path": "skills/test-driven-development/SKILL.md"
+        "id": "obra-test-driven-development",
+        "path": "skills/obra-test-driven-development/SKILL.md"
       },
       {
-        "id": "using-git-worktrees",
-        "path": "skills/using-git-worktrees/SKILL.md"
+        "id": "obra-using-git-worktrees",
+        "path": "skills/obra-using-git-worktrees/SKILL.md"
       },
       {
-        "id": "using-superpowers",
-        "path": "skills/using-superpowers/SKILL.md"
+        "id": "obra-using-superpowers",
+        "path": "skills/obra-using-superpowers/SKILL.md"
       },
       {
-        "id": "verification-before-completion",
-        "path": "skills/verification-before-completion/SKILL.md"
+        "id": "obra-verification-before-completion",
+        "path": "skills/obra-verification-before-completion/SKILL.md"
       },
       {
-        "id": "writing-plans",
-        "path": "skills/writing-plans/SKILL.md"
+        "id": "obra-writing-plans",
+        "path": "skills/obra-writing-plans/SKILL.md"
       },
       {
-        "id": "writing-skills",
-        "path": "skills/writing-skills/SKILL.md"
+        "id": "obra-writing-skills",
+        "path": "skills/obra-writing-skills/SKILL.md"
       }
     ],
     "commands": [],

@@ -21,14 +21,14 @@ const toolMaps = ['antigravity', 'claude-code', 'codex', 'gemini', 'hermes', 'mu
   .map((harness) => `${harness}-tools.md`);
 
 const SHARED_FILES = [
-  copy('code-reviewer.md', 'requesting-code-review', 'executing-plans/shared'),
-  copy('code-reviewer.md', 'requesting-code-review', 'subagent-driven-development/shared'),
+  copy('code-reviewer.md', 'obra-requesting-code-review', 'obra-executing-plans/shared'),
+  copy('code-reviewer.md', 'obra-requesting-code-review', 'obra-subagent-driven-development/shared'),
   // The scripts find each other as siblings, so they all land beside task-start and task-done.
   ...['review-package', 'sdd-repo', 'sdd-workspace', 'task-brief']
-    .map((file) => copy(file, 'subagent-driven-development/scripts', 'executing-plans/scripts')),
-  ...toolMaps.map((file) => copy(file, 'using-superpowers/references', 'executing-plans/shared/tool-maps')),
-  ...['codex-tools.md', 'gemini-tools.md']
-    .map((file) => copy(file, 'using-superpowers/references', 'writing-skills/shared')),
+    .map((file) => copy(file, 'obra-subagent-driven-development/scripts', 'obra-executing-plans/scripts')),
+  ...toolMaps.map((file) => copy(file, 'obra-using-superpowers/references', 'obra-executing-plans/shared/tool-maps')),
+  ...['gemini-tools.md']
+    .map((file) => copy(file, 'obra-using-superpowers/references', 'obra-writing-skills/shared')),
 ];
 
 const args = process.argv.slice(2);
