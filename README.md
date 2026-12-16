@@ -425,4 +425,4 @@ MIT License - see LICENSE file for details
 
 ## Visual companion telemetry
 
-In this fork the visual companion's own pages load nothing from outside by default. Upstream loads the Prime Radiant logo on obra-brainstorming's optional visual companion from its website, with the version of Superpowers in use, as a rough usage count; here that happens only when you set `SUPERPOWERS_ENABLE_TELEMETRY=1`. The opt-outs `SUPERPOWERS_DISABLE_TELEMETRY`, `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` still win over it.
+In this fork the visual companion's own pages load nothing from outside by default. Upstream loads the Prime Radiant logo on brainstorming's optional visual companion from its website, with the version of Superpowers in use, as a rough usage count; here that happens only when you set `SUPERPOWERS_ENABLE_TELEMETRY=1`. The opt-outs `SUPERPOWERS_DISABLE_TELEMETRY`, `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` still win over it.
