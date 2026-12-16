@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for executing-plans' bookkeeping helpers: scripts/task-start extracts
+# Tests for obra-executing-plans' bookkeeping helpers: scripts/task-start extracts
 # the brief and records BASE in one call; scripts/task-done runs the task's
 # test command, records the result in the ledger, and refuses to record a
 # failing task.
@@ -7,7 +7,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-EP_SCRIPTS="$REPO_ROOT/skills/executing-plans/scripts"
+EP_SCRIPTS="$REPO_ROOT/skills/obra-executing-plans/scripts"
 
 FAILURES=0
 TEST_ROOT=""
@@ -25,7 +25,7 @@ cleanup() {
 }
 
 main() {
-    echo "=== Test: executing-plans scripts ==="
+    echo "=== Test: obra-executing-plans scripts ==="
 
     TEST_ROOT="$(mktemp -d)"
     trap cleanup EXIT
@@ -183,10 +183,10 @@ PLAN
 
     # --- stripped execute bits (#2642): bash invocation survives chmod -x ---
     local stripped="$TEST_ROOT/stripped"
-    mkdir -p "$stripped/executing-plans/scripts" "$stripped/subagent-driven-development/scripts"
-    cp "$EP_SCRIPTS"/* "$stripped/executing-plans/scripts/"
-    cp "$REPO_ROOT/skills/subagent-driven-development/scripts"/* "$stripped/subagent-driven-development/scripts/"
-    chmod -x "$stripped/executing-plans/scripts"/* "$stripped/subagent-driven-development/scripts"/*
+    mkdir -p "$stripped/obra-executing-plans/scripts" "$stripped/obra-subagent-driven-development/scripts"
+    cp "$EP_SCRIPTS"/* "$stripped/obra-executing-plans/scripts/"
+    cp "$REPO_ROOT/skills/obra-subagent-driven-development/scripts"/* "$stripped/obra-subagent-driven-development/scripts/"
+    chmod -x "$stripped/obra-executing-plans/scripts"/* "$stripped/obra-subagent-driven-development/scripts"/*
 
     git init -q -b main "$TEST_ROOT/noexec-repo"
     local noexec_repo
@@ -198,7 +198,7 @@ PLAN
     noexec_base="$(cd "$noexec_repo" && git rev-parse HEAD)"
 
     local noexec_start_out="" noexec_start_rc=0
-    noexec_start_out="$(cd "$noexec_repo" && bash "$stripped/executing-plans/scripts/task-start" plan.md 1 2>&1)" || noexec_start_rc=$?
+    noexec_start_out="$(cd "$noexec_repo" && bash "$stripped/obra-executing-plans/scripts/task-start" plan.md 1 2>&1)" || noexec_start_rc=$?
     if [[ "$noexec_start_rc" -eq 0 && -s "$noexec_repo/.superpowers/sdd/plan/task-1-brief.md" && "$noexec_start_out" == *"base: $noexec_base"* ]]; then
         pass "bash task-start succeeds when all scripts have execute bits stripped"
     else
@@ -210,7 +210,7 @@ PLAN
     local noexec_head
     noexec_head="$(cd "$noexec_repo" && git rev-parse HEAD)"
     local noexec_done_out="" noexec_done_rc=0
-    noexec_done_out="$(cd "$noexec_repo" && bash "$stripped/executing-plans/scripts/task-done" plan.md 1 "$noexec_base" -- echo noexec-ok 2>&1)" || noexec_done_rc=$?
+    noexec_done_out="$(cd "$noexec_repo" && bash "$stripped/obra-executing-plans/scripts/task-done" plan.md 1 "$noexec_base" -- echo noexec-ok 2>&1)" || noexec_done_rc=$?
     local noexec_ledger="$noexec_repo/.superpowers/sdd/plan/progress.md"
     local noexec_expected="Task 1: complete (commits ${noexec_base:0:7}..${noexec_head:0:7}, tests: echo noexec-ok → exit 0 — noexec-ok (log: task-1-tests.log))"
     if [[ "$noexec_done_rc" -eq 0 && -f "$noexec_ledger" ]] && grep -qF "$noexec_expected" "$noexec_ledger"; then

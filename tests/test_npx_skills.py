@@ -106,11 +106,11 @@ class RepoSkills(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_executing_plans_installs_alone(self):
-        # `npx skills add --skill executing-plans` copies only that folder, so nothing
+        # `npx skills add --skill obra-executing-plans` copies only that folder, so nothing
         # it links, names or calls may live in a sibling skill or elsewhere in the repo.
-        source = SKILLS / "executing-plans"
+        source = SKILLS / "obra-executing-plans"
         with tempfile.TemporaryDirectory() as tmp:
-            installed = Path(tmp) / ".agents" / "skills" / "executing-plans"
+            installed = Path(tmp) / ".agents" / "skills" / "obra-executing-plans"
             shutil.copytree(source, installed,
                             ignore=shutil.ignore_patterns(*IGNORED_PARTS))
             self.assertEqual(

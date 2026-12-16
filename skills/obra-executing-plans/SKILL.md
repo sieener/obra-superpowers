@@ -1,5 +1,5 @@
 ---
-name: executing-plans
+name: obra-executing-plans
 description: Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
 ---
 
@@ -48,20 +48,20 @@ those, stop and ask.
 
 ## When to Use
 
-- You have a plan from writing-plans and your human partner
+- You have a plan from obra-writing-plans and your human partner
   chose inline execution at the handoff.
 - Your harness has no subagent tool (see the per-platform references in
   `shared/tool-maps/`). Never fabricate a dispatch; run
   the plan here.
 - Tasks are mostly independent — the same precondition as
-  subagent-driven-development.
+  obra-subagent-driven-development.
 
 A fully specified plan makes inline execution transcription plus testing:
 it runs well on a mid-tier session model, and the one place the most
 capable model earns its cost is the final review, which this skill
 dispatches separately. Tell your human partner so when they choose inline.
 
-Prefer subagent-driven-development when your human partner
+Prefer obra-subagent-driven-development when your human partner
 wants a review gate on every task, or when the plan is long enough that
 its later tasks would run on a compacted context. Inline execution over a
 long plan still works — the ledger is what makes it recoverable — but the
@@ -132,7 +132,7 @@ failure as a controller re-dispatching them, paid for in your own context.
 Track progress in a ledger file, not only in todos. Harness todos are a
 live view; the ledger is the record.
 
-The workspace and ledger are shared with subagent-driven-development
+The workspace and ledger are shared with obra-subagent-driven-development
 — same directory, same format — so a plan can change executors mid-flight
 and the new one resumes from the same ledger.
 
@@ -263,7 +263,7 @@ by its absolute path, from the working tree you're executing in (MERGE_BASE = th
 
 **With a subagent tool:** dispatch the reviewer on the most capable
 available model — the whole-branch review is a judgment task — using
-requesting-code-review's
+obra-requesting-code-review's
 [code-reviewer.md](shared/code-reviewer.md), with the
 package path, the plan and spec paths, the plan's Review Focus section
 verbatim if it has one (the input classes and failure modes the plan's

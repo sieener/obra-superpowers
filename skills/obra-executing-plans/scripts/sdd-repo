@@ -6,7 +6,7 @@
 #
 # The plan file's location never picks the repository. An executor working
 # in a linked worktree commonly holds an absolute path to the plan in the
-# main checkout (writing-plans leaves the plan uncommitted there), and its
+# main checkout (obra-writing-plans leaves the plan uncommitted there), and its
 # workspace and commits belong to the worktree it is working in. And a
 # caller standing outside any repository, such as the skill's own directory
 # in an installed plugin, is in the wrong place: guessing a repository from
@@ -18,7 +18,7 @@
 # directory (where 'git init' would be the wrong fix) and a new project
 # that has no repository or commit yet.
 #
-# Single source of truth for which repository the SDD and executing-plans
+# Single source of truth for which repository the SDD and obra-executing-plans
 # scripts work in, so no two of them can disagree.
 #
 # Usage: sdd-repo [--with-commit]

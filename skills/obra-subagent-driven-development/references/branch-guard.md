@@ -1,6 +1,6 @@
 # The Branch Guard
 
-Part of subagent-driven-development. Follow it in Setup,
+Part of obra-subagent-driven-development. Follow it in Setup,
 before you dispatch Task 1: implementers commit on the branch you are on.
 
 **Branch before your first edit.** Run `git branch --show-current`. If it

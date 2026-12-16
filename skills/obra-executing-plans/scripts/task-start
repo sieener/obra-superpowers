@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Begin one task of an inline plan execution in a single call: extract the
-# task's brief (via subagent-driven-development's task-brief, so both skills
+# task's brief (via obra-subagent-driven-development's task-brief, so both skills
 # share one workspace) and record BASE, the commit the task's review range is
 # cut from. One tool call instead of two, because every call in an inline
 # session is a turn that re-reads the whole context.

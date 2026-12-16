@@ -1,5 +1,5 @@
 ---
-name: subagent-driven-development
+name: obra-subagent-driven-development
 description: Use when executing implementation plans with independent tasks in the current session
 ---
 
@@ -37,16 +37,16 @@ digraph when_to_use {
     "Have implementation plan?" [shape=diamond];
     "Tasks mostly independent?" [shape=diamond];
     "Partner chose inline, or no subagent tool?" [shape=diamond];
-    "subagent-driven-development" [shape=box];
-    "executing-plans" [shape=box];
+    "obra-subagent-driven-development" [shape=box];
+    "obra-executing-plans" [shape=box];
     "Manual execution or brainstorm first" [shape=box];
 
     "Have implementation plan?" -> "Tasks mostly independent?" [label="yes"];
     "Have implementation plan?" -> "Manual execution or brainstorm first" [label="no"];
     "Tasks mostly independent?" -> "Partner chose inline, or no subagent tool?" [label="yes"];
     "Tasks mostly independent?" -> "Manual execution or brainstorm first" [label="no - tightly coupled"];
-    "Partner chose inline, or no subagent tool?" -> "executing-plans" [label="yes"];
-    "Partner chose inline, or no subagent tool?" -> "subagent-driven-development" [label="no"];
+    "Partner chose inline, or no subagent tool?" -> "obra-executing-plans" [label="yes"];
+    "Partner chose inline, or no subagent tool?" -> "obra-subagent-driven-development" [label="no"];
 }
 ```
 

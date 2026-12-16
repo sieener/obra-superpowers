@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fails when any file under skills/ tells the agent to run an SDD or
-# executing-plans helper (sdd-workspace, task-brief, review-package,
+# obra-executing-plans helper (sdd-workspace, task-brief, review-package,
 # task-start, task-done) by a skill-relative `scripts/...` path without
 # saying to run it by its absolute path from the working tree.
 #
